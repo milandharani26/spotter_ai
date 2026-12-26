@@ -16,8 +16,10 @@ from planner.application.plan_trip import PlanTripService
 from planner.application.route_finder import RouteFinder
 from planner.infrastructure.caching import CachedGeocoder, CachedRouter, CachedWeatherProvider
 from planner.infrastructure.clock import SystemClock
+from planner.infrastructure.fallback_weather import FallbackWeatherProvider
 from planner.infrastructure.geocoding import OpenMeteoGeocoder
 from planner.infrastructure.http import JsonHttpClient
+from planner.infrastructure.metno import MetNoWeather
 from planner.infrastructure.routing import OsrmRouter
 from planner.infrastructure.weather import OpenMeteoWeather
 
@@ -29,9 +31,11 @@ def _config() -> dict:
 @cache
 def weather_provider() -> CachedWeatherProvider:
     cfg = _config()
-    http = JsonHttpClient("weather", cfg["HTTP_TIMEOUT_SECONDS"])
+    timeout = cfg["HTTP_TIMEOUT_SECONDS"]
+    primary = OpenMeteoWeather(JsonHttpClient("weather", timeout), cfg["WEATHER_URL"])
+    fallback = MetNoWeather(JsonHttpClient("weather", timeout), cfg["FALLBACK_WEATHER_URL"])
     return CachedWeatherProvider(
-        OpenMeteoWeather(http, cfg["WEATHER_URL"]), django_cache, cfg["CACHE_TTL_SECONDS"]
+        FallbackWeatherProvider(primary, fallback), django_cache, cfg["CACHE_TTL_SECONDS"]
     )
 
 

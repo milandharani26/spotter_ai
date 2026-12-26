@@ -117,6 +117,7 @@ PLANNER = {
     "GEOCODING_URL": "https://geocoding-api.open-meteo.com/v1/search",
     "OSRM_URL": os.environ.get("OSRM_URL", "https://router.project-osrm.org"),
     "WEATHER_URL": "https://api.open-meteo.com/v1/forecast",
+    "FALLBACK_WEATHER_URL": "https://api.met.no/weatherapi/locationforecast/2.0/compact",
     "HTTP_TIMEOUT_SECONDS": float(os.environ.get("HTTP_TIMEOUT_SECONDS", "20")),
     "CACHE_TTL_SECONDS": UPSTREAM_CACHE_TTL_SECONDS,
 }
