@@ -151,4 +151,4 @@ Makefile    dev · test · lint · e2e · screenshots
 
 <!-- TODO (author): replace the name and make this note describe exactly what you did yourself before submitting. -->
 
-Built by **[Your Name]**. I used an AI coding assistant (Claude Code) to help write this project: scaffolding, implementation, tests and debugging. I set the requirements and reviewed the design decisions, the risk and recommendation logic and the final result. _(Edit this note so it accurately reflects your own contribution.)_
+Built by Milan Dharani. I used an AI coding assistant (Claude Code) to help write this project: scaffolding, implementation, tests and debugging. I set the requirements and reviewed the design decisions, the risk and recommendation logic and the final result. _(Edit this note so it accurately reflects your own contribution.)_
