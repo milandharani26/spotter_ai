@@ -36,6 +36,7 @@ def _default_session() -> requests.Session:
         status_forcelist=(502, 503, 504),
         allowed_methods=frozenset({"GET", "POST"}),
         raise_on_status=False,
+        respect_retry_after_header=False,
     )
     session.mount("https://", HTTPAdapter(max_retries=retry))
     session.headers["User-Agent"] = USER_AGENT
