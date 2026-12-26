@@ -12,6 +12,27 @@ Compare up to three driving routes by the weather the truck will actually meet. 
 
 ---
 
+## Live demo
+
+| Part | URL |
+|---|---|
+| Web app | <https://frontend-smoky-five-55.vercel.app> |
+| API | <https://spotter-ai-gpme.onrender.com> |
+| API health | <https://spotter-ai-gpme.onrender.com/api/health> |
+| Source | <https://github.com/milandharani26/spotter_ai> |
+
+**Please read this before the first click.** The API is hosted on Render's free tier. After about 15 minutes with no traffic, Render spins the service down. The next request then has to wake it up, which usually takes **about 50 seconds**. That delay is expected on the first visit, or after the demo has been idle. It is not an app bug.
+
+What to do:
+
+1. Open the web app and wait. The page pings `/api/health` on load so the API can start waking up.
+2. If planning stays on the loading state, wait up to a minute, then click **Plan route** again.
+3. After the API is awake, later requests are fast.
+
+The form is prefilled with Chicago, IL → St. Louis, MO at 45,000 lb. Press **Plan route** to see the three routes, checkpoint risk, the 48-hour heatmap slider, and the recommended route.
+
+---
+
 ## Quick start
 
 Requirements: **Python 3.12+**, **Node 20+**, `make`. **No API keys or secrets are needed**, because every external service is free and keyless.
@@ -136,7 +157,7 @@ CI (`.github/workflows/ci.yml`) runs lint, type checks, tests and the production
 
 Set `CORS_ALLOWED_ORIGINS` on the API to the web app's origin.
 
-**Cold start:** Render's free tier sleeps when idle, so the first request can take 30–60 s. The web app pings `/api/health` on load to start waking it, and after 8 s the loading state explains the delay. Full steps: [docs/08-deployment.md](docs/08-deployment.md).
+**Cold start:** Render's free tier sleeps after about 15 minutes idle, so the first request can take **about 50 seconds**. The web app pings `/api/health` on page load to start waking the API, and after 8 s the loading state explains the delay. Reviewers should wait for that first wake-up; later requests are fast. Full steps: [docs/08-deployment.md](docs/08-deployment.md).
 
 ## Repository layout
 
@@ -148,7 +169,5 @@ Makefile    dev · test · lint · e2e · screenshots
 ```
 
 ## AI use
-
-<!-- TODO (author): replace the name and make this note describe exactly what you did yourself before submitting. -->
 
 Built by Milan Dharani. I used an AI coding assistant (Claude Code) to help write this project: scaffolding, implementation, tests and debugging. I set the requirements and reviewed the design decisions, the risk and recommendation logic and the final result. _(Edit this note so it accurately reflects your own contribution.)_
