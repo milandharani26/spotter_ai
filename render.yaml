@@ -1,0 +1,25 @@
+# Render Blueprint for the API (free tier). The web app deploys to Vercel/Netlify.
+services:
+  - type: web
+    name: spotter-route-risk-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      python manage.py migrate --verbosity 0 &&
+      python manage.py createcachetable
+    startCommand: gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 2 --timeout 90
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        value: .onrender.com
+      # Set to the deployed web app origin, e.g. https://spotter-route-risk.vercel.app
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false

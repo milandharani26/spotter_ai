@@ -1,0 +1,2 @@
+release: python manage.py migrate --verbosity 0 && python manage.py createcachetable
+web: gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 2 --timeout 90
